@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Consumer lending offer experiment</title>
+<style>
+:root {
+  --ink: #172d2c; --muted: #465b59; --teal: #09695c; --dark: #123f39;
+  --pale: #eef5ed; --paper: #f8f8f2; --line: #c8d3c9; --gold: #e6ab56;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+* {box-sizing:border-box}
+html {background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+body {margin:0}
+a {color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible, summary:focus-visible {outline:3px solid #914e00;outline-offset:3px}
+header,main,footer {width:min(1080px, calc(100% - 3rem));margin-inline:auto}
+header {padding:3rem 0 2rem;border-top:6px solid var(--teal)}
+.context {margin:0 0 .65rem;color:var(--teal);font-size:.85rem;font-weight:650}
+h1,h2,h3,p {margin:0}
+h1,h2 {font-family:var(--serif);font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+h1 {font-size:clamp(2.5rem,5.8vw,4.8rem);line-height:1.03}
+h2 {font-size:clamp(1.65rem,3.1vw,2.35rem);line-height:1.17}
+h3 {font-size:1.03rem}
+.deck {margin-top:.85rem;max-width:52rem;font-size:1.08rem;color:var(--muted)}
+main {padding-bottom:2.8rem}
+fieldset {padding:0;border:0;margin:0 0 1.2rem}
+legend {font-size:.83rem;font-weight:700;margin-bottom:.45rem}
+.switch {display:inline-flex;gap:.22rem;background:#e5ece3;border:1px solid var(--line);border-radius:.45rem;padding:.22rem}
+.switch label {position:relative;cursor:pointer}
+.switch input {position:absolute;opacity:0;width:1px;height:1px}
+.switch span {display:block;padding:.48rem .9rem;border-radius:.24rem;color:var(--muted);font-size:.91rem;font-weight:650}
+.switch input:checked + span {background:var(--dark);color:#fff}
+.switch input:focus-visible + span {outline:3px solid #914e00;outline-offset:2px}
+.summary {background:var(--dark);color:#fff;padding:clamp(1.3rem,3vw,2rem);display:grid;grid-template-columns:1fr 1.07fr;gap:2rem;align-items:center;border-radius:.5rem}
+.summary h2 {font-family:var(--sans);letter-spacing:0;font-weight:600;font-size:.95rem;color:#cce5dc}
+#effect-value {font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-size:clamp(3.1rem,6vw,5.5rem);line-height:1.13;letter-spacing:-.05em;color:#ffe3a8}
+.summary small {display:block;font-size:.91rem;color:#eff8f2}
+.summary .interpret {border-left:1px solid #6a8b82;padding-left:2rem}
+.summary .interpret p {margin-top:.35rem}
+.summary .interpret p:first-child {margin-top:0;font-size:1.13rem}
+.summary .interpret p:last-child {font-size:.93rem;color:#d7e9e0}
+.panel {padding:2rem 0 1.6rem;border-bottom:1px solid var(--line)}
+.intro {margin:.55rem 0 1.1rem;color:var(--muted);max-width:85ch}
+.plots {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.plot {border:1px solid var(--line);background:#fff;padding:1.05rem 1.2rem 1.15rem;border-radius:.4rem}
+.bar-title {margin:1rem 0 .3rem;display:flex;justify-content:space-between;gap:.5rem;font-size:.92rem}
+.bar-title b,td,#interval,#robust-value,#guard-value {font-variant-numeric:tabular-nums}
+.track {height:.65rem;background:#e5ebe5;border-radius:.1rem;overflow:hidden}
+.bar {height:100%;background:#237566}
+.bar.four {background:#7b877e}
+.fine {font-size:.88rem;color:var(--muted)}
+.fig-note {margin-top:.8rem}
+.evidence {display:grid;grid-template-columns:1fr 1fr;gap:1.55rem}
+.evidence section {padding:1.3rem 1.4rem;background:var(--pale);border-top:3px solid var(--teal)}
+.evidence section:last-child {background:#f5eee1;border-color:#9d7134}
+.evidence h2 {font-size:1.55rem}
+.evidence p {margin-top:.55rem}
+.estimate {font-size:1.45rem;font-weight:650}
+details {border-bottom:1px solid var(--line)}
+summary {padding:1rem .15rem;font-weight:650;cursor:pointer}
+.detail-body {padding-bottom:1.3rem}
+.scroll {max-width:100%;overflow:auto}
+table {width:100%;border-collapse:collapse;text-align:right;font-size:.93rem}
+th,td {padding:.48rem .65rem;border-bottom:1px solid #dce3dc;white-space:nowrap}
+th:first-child,td:first-child {text-align:left}
+thead {background:#e9eee7;color:#344d47}
+th {font-weight:650}
+caption {text-align:left;color:var(--muted);padding:0 0 .55rem}
+footer {border-top:2px solid var(--dark);padding:1.25rem 0 2.5rem;font-size:.9rem;color:var(--muted)}
+footer p+p {margin-top:.45rem}
+@media(max-width:660px) {
+ header,main,footer {width:calc(100% - 2rem)}
+ header {padding-top:1.7rem}
+ .summary,.plots,.evidence {grid-template-columns:1fr}
+ .summary {gap:1rem}
+ .summary .interpret {border-left:none;border-top:1px solid #6a8b82;padding:1rem 0 0}
+ .plots,.evidence {gap:.7rem}
+ .panel {padding:1.5rem 0}
+}
+@media print {
+ header,main,footer {width:100%}
+ fieldset {display:none}
+ .summary {background:white;color:var(--ink);border:1px solid var(--line)}
+ .summary h2,.summary small,.summary .interpret p:last-child,#effect-value {color:var(--ink)}
+ .plot,.evidence section,.summary {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<p class="context">Consumer lending · South Africa · 2003</p>
+<h1>How many loan examples should an offer show?</h1>
+<p class="deck">A lender sent former borrowers letters illustrating one or four example loans. Compare applications, funding, and later collections among recipients whose letters disclosed the interest rate.</p>
+</header>
+<main>
+<noscript><p>Enable JavaScript to explore the results, or open the CSV files generated alongside this report.</p></noscript>
+<fieldset>
+<legend>Choose a conversion outcome</legend>
+<div class="switch">
+<label><input type="radio" name="outcome" id="funded_loans" value="funded_loans" checked><span>Funded loans</span></label>
+<label><input type="radio" name="outcome" id="applications" value="applications"><span>Applications</span></label>
+</div>
+</fieldset>
+<section class="summary" aria-live="polite" aria-atomic="true">
+<div><h2>Estimated layout effect</h2><div id="effect-value"></div><small id="unit"></small></div>
+<div class="interpret"><p>95% confidence interval <strong id="interval"></strong></p><p id="population"></p></div>
+</section>
+<section class="panel">
+<h2>What changes after adjustment?</h2>
+<p class="intro" id="mix"></p>
+<div class="plots" id="plots"></div>
+<p class="fine fig-note">Both charts share the same scale. Rates use all assigned recipients. Adjusted estimates give both layouts the same distribution of credit risk and mailing wave.</p>
+</section>
+<div class="panel evidence">
+<section><h2>Price and deadline sensitivity</h2><p class="estimate" id="robust-value"></p><p id="robust-text"></p></section>
+<section><h2>Collections and writeoffs</h2><p class="estimate" id="guard-value"></p><p id="guard-text"></p></section>
+</div>
+<section class="panel">
+<h2>What to test next</h2>
+<p class="intro">Run a fresh digital pilot with the same pricing and eligibility across layouts. Track funded loans, collection events, and loss amounts together. This historical mail campaign provides limited evidence on repayment risk and does not establish profit.</p>
+<details><summary>Observed counts by offer layout</summary><div class="detail-body scroll"><table>
+<caption>Applications and funded loans by the offer deadline.</caption>
+<thead><tr><th scope="col">Examples</th><th scope="col">Mailed</th><th scope="col">Applied</th><th scope="col">Funded</th><th scope="col">High risk share</th></tr></thead>
+<tbody id="arm-table"></tbody></table></div></details>
+<details><summary>Counts by risk group and mailing wave</summary><div class="detail-body scroll"><table>
+<caption>Wave 2 was mailed in September 2003 and wave 3 in October 2003.</caption>
+<thead><tr><th scope="col">Risk tier</th><th scope="col">Wave</th><th scope="col">Examples</th><th scope="col">Mailed</th><th scope="col">Applied</th><th scope="col">Funded</th></tr></thead>
+<tbody id="strata-table"></tbody></table></div></details>
+<details><summary>Study design and interpretation</summary>
+<p class="detail-body">The study varied multiple features of the mailer. All high risk recipients whose letters hid the rate received one example. Restricting the comparison to disclosed rates gives both layouts in each risk group and mailing wave. Each group contributes to the adjusted estimate in proportion to its share of eligible recipients. The displayed intervals are pointwise and apply to the historical sample and layout contrast.</p>
+</details>
+</section>
+</main>
+<footer><p>Study by Marianne Bertrand, Dean Karlan, Sendhil Mullainathan, Eldar Shafir, and Jonathan Zinman. Layout effects displayed here were recomputed on the rate-disclosed subset.</p>
+<p><a href="https://doi.org/10.1162/qjec.2010.125.1.263">Published study</a> · <a href="https://doi.org/10.7910/DVN/II4HDS">Harvard Dataverse archive</a> · <a href="https://github.com/gsbDBI/ExperimentData/tree/97a11199ba559f01c7b3803a1493ffa08631732e/Advertising">Pinned teaching data</a></p>
+</footer>
+<script id="study-data" type="application/json">__LENDING_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("study-data").textContent);
+const get = id => document.getElementById(id);
+const nf = new Intl.NumberFormat("en-US");
+const percentage = value => (100 * value).toFixed(2) + "%";
+const signed = x => (x < 0 ? "−" : "+") + Math.abs(x).toFixed(2);
+const interval = x => signed(x.ci95_low_per_1000) + " to " + signed(x.ci95_high_per_1000);
+const arms = [...data.arms].sort((a,b) => a.example_count - b.example_count);
+const outcomeLabels = {applications:"applications", funded_loans:"funded loans"};
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function appendRow(tableId, values) {
+  const tr = node("tr");
+  values.forEach((value, i) => {
+    const cell = node(i === 0 ? "th" : "td", value);
+    if (i === 0) cell.scope = "row";
+    tr.append(cell);
+  });
+  get(tableId).append(tr);
+}
+function plot(title, rates, scaleMax) {
+  const panel = node("section", undefined, "plot");
+  panel.append(node("h3", title));
+  rates.forEach((rate, i) => {
+    const row = node("div", undefined, "bar-title");
+    row.append(node("span", i === 0 ? "One example" : "Four examples"), node("b", percentage(rate)));
+    const track = node("div", undefined, "track");
+    track.setAttribute("aria-hidden","true");
+    const bar = node("div", undefined, i === 0 ? "bar" : "bar four");
+    bar.style.width = (100 * rate / scaleMax) + "%";
+    track.append(bar);
+    panel.append(row, track);
+  });
+  return panel;
+}
+function render(outcome) {
+  const result = data.effects.find(row => row.outcome === outcome);
+  const sensitivity = data.sensitivity.find(row => row.outcome === outcome && row.contrast === "one versus four examples");
+  const metric = outcomeLabels[outcome];
+  const raw = arms.map(arm => arm[outcome] / arm.mailed);
+  const adjusted = [result.one_rate, result.four_rate];
+  // Compare both layouts on the same zero-based axis for each outcome.
+  const scaleMax = Math.max(0.05, Math.ceil(Math.max(...raw, ...adjusted) * 20) / 20);
+  get("effect-value").textContent = signed(result.effect_per_1000);
+  get("unit").textContent = "additional " + metric + " per 1,000 offers for one example versus four";
+  get("interval").textContent = interval(result);
+  get("population").textContent = "Estimated across " + nf.format(result.sample_size) + " rate-disclosed offers, standardized by risk tier and mailing wave.";
+  get("mix").textContent = "High risk borrowers accounted for " + percentage(arms[0].high_risk_share) + " of the one-example group and " + percentage(arms[1].high_risk_share) + " of the four-example group. The adjusted comparison uses a common customer mix for both layouts.";
+  get("plots").replaceChildren(plot("Observed rates", raw, scaleMax), plot("Adjusted rates", adjusted, scaleMax));
+  get("robust-value").textContent = signed(sensitivity.effect_per_1000) + " per 1,000";
+  get("robust-text").textContent = "Estimated difference in " + metric + " after controlling for the exact monthly rate and deadline alongside risk and wave. The 95% interval is " + interval(sensitivity) + " per 1,000.";
+}
+const guard = data.collections[0];
+get("guard-value").textContent = signed(guard.effect_per_1000) + " per 1,000";
+get("guard-text").textContent = "Estimated difference in offers leading to a loan entering collections or writeoff by last follow-up. The 95% interval is " + interval(guard) + " per 1,000 mailed, leaving the direction uncertain.";
+arms.forEach(arm => appendRow("arm-table", [arm.example_count, nf.format(arm.mailed), nf.format(arm.applications), nf.format(arm.funded_loans), percentage(arm.high_risk_share)]));
+data.strata.forEach(row => appendRow("strata-table", [row.risk, row.wave, row.example_count, nf.format(row.mailed), nf.format(row.applications), nf.format(row.funded_loans)]));
+document.querySelectorAll("input[name=outcome]").forEach(input => input.addEventListener("change", () => render(input.value)));
+render(document.querySelector("input[name=outcome]:checked").value);
+</script>
+</body></html>

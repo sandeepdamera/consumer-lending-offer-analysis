@@ -1,0 +1,3 @@
+outcome,study_n,full_sample_mean,probit_marginal_effect,robust_standard_error,source_table,source_column
+applications,53194,0.0850,0.0068,0.0028,III,1
+funded_loans,53194,0.0741,0.0075,0.0026,III,4

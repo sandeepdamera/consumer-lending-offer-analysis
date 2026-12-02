@@ -1,0 +1,63 @@
+{
+  "study_title": "What's Advertising Content Worth? Evidence from a Consumer Credit Marketing Field Experiment",
+  "authors": [
+    "Marianne Bertrand",
+    "Dean Karlan",
+    "Sendhil Mullainathan",
+    "Eldar Shafir",
+    "Jonathan Zinman"
+  ],
+  "journal_article": {
+    "publication_year": 2010,
+    "doi": "10.1162/qjec.2010.125.1.263",
+    "url": "https://doi.org/10.1162/qjec.2010.125.1.263"
+  },
+  "canonical_data": {
+    "repository": "Harvard Dataverse",
+    "dataset_doi": "10.7910/DVN/II4HDS",
+    "file_doi": "10.7910/DVN/II4HDS/MTGVGN",
+    "url": "https://doi.org/10.7910/DVN/II4HDS",
+    "metadata_url": "https://api.datacite.org/dois/10.7910/DVN/II4HDS",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "working_source": {
+    "repository": "gsbDBI/ExperimentData",
+    "commit": "97a11199ba559f01c7b3803a1493ffa08631732e",
+    "path": "Advertising/adcontentworth_qje.csv",
+    "csv_url": "https://raw.githubusercontent.com/gsbDBI/ExperimentData/97a11199ba559f01c7b3803a1493ffa08631732e/Advertising/adcontentworth_qje.csv",
+    "sha256": "6491a4e5b816f1efdf2b55b43924465582a16301181cdfac2580fc9d0440b3c9",
+    "role": "Fixed CSV teaching mirror of study data, checked against the source campaign totals."
+  },
+  "scope": {
+    "unit": "offer letter per former customer",
+    "mailing_waves": "September and October 2003",
+    "raw_records": 58168,
+    "pilot_excluded": 4974,
+    "creative_campaign_offers": 53194,
+    "rate_disclosed_eligible_offers": 42551,
+    "eligible_applications": 3613,
+    "eligible_funded": 3166,
+    "eligible_collections_or_writeoffs": 388
+  },
+  "snapshots": {
+    "assignment_support.csv": {
+      "path": "input/assignment_support.csv",
+      "sha256": "a594e43d42346bfcf0b2b96d2a6a3e4aaa8f530a91169cbfe815e520196f9043",
+      "rows": 24,
+      "source": "SQLite aggregate of the pinned CSV, including zero-support cells."
+    },
+    "rate_shown_cells.csv": {
+      "path": "input/rate_shown_cells.csv",
+      "sha256": "0ba189e5a7006b095738fe3f44b813ecf037c27cef3c863782a5c1210246dca3",
+      "rows": 1342,
+      "source": "SQLite aggregate of the pinned CSV for letters disclosing the monthly rate."
+    },
+    "published_benchmark.csv": {
+      "path": "input/published_benchmark.csv",
+      "sha256": "d5009a3f33089f21a2bd32d634874d3b246799050511e7fdfb96b6631757670d",
+      "rows": 2,
+      "source": "Manual transcription of the published Table III marginal effects and robust standard errors, columns 1 and 4, for the broader creative campaign."
+    }
+  }
+}

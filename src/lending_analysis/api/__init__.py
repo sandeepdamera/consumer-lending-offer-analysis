@@ -1,0 +1,1 @@
+"""FastAPI application for Lending Offer Analytics."""
